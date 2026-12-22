@@ -23,6 +23,13 @@
         "days": 15
       },
       "supports": false
+    },
+    {
+      "input": {
+        "flag": true,
+        "days": 0
+      },
+      "supports": true
     }
   ]
 }
