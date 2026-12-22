@@ -1,0 +1,28 @@
+{
+  "source": "R3099041L2098:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "@ 138. פרטי התשריט\n: תשריט יפרט באופן בר",
+  "effect": "TEMPORARY LIVE TEST ONLY. Do not merge. This fictional example tests the guest workflow.",
+  "limits": "No legal interpretation is proposed. This test reservation will be released.",
+  "facts": {
+    "flag": "Bool",
+    "days": "Nat"
+  },
+  "when": "flag and days <= 14",
+  "requires": "days < 15",
+  "examples": [
+    {
+      "input": {
+        "flag": true,
+        "days": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "flag": true,
+        "days": 15
+      },
+      "supports": false
+    }
+  ]
+}
