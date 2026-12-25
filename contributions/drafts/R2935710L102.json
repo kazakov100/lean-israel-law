@@ -1,0 +1,139 @@
+{
+  "source": "R2935710L102:55095a4f93b0af8dca85faaa73b58de36e44f2618d512d5e1f4282d75efebadf",
+  "quote": "(א) לא שילם חייב חובות חלוטים בשל חמישה חשבונות שונים שנשלחו לו בעד נסיעות בכבישי מנהרות הכרמל, יחולו הוראות אלה:\n:: (1) רשות הרישוי כהגדרתה [[בפקודת התעבורה]] (בסעיף זה - רשות הרישוי), לא תחדש את רישיון הרכב שבשלו לא שולמו החובות החלוטים או את רישיון רכב השיוך שאליו מיוחסים החובות כאמור, לפי העניין, ובלבד שהסכום המצטבר של החובות החלוטים עולה על 1,000 שקלים חדשים ובעל הזיכיון ורשות הרישוי המציאו לבעליו הודעות שלפיהן לא יחודש רישיון הרכב אם לא ישולמו מלוא החובות החלוטים לפני מועד חידוש הרישיון האמור; הודעות לפי פסקה זו יישלחו בדואר רשום 90 ימים לפחות לפני מועד חידוש רישיון הרכב; השר, באישור ועדת הכלכלה של הכנסת, רשאי לשנות את הסכום הקבוע בפסקה זו;",
+  "effect": "רשות הרישוי לא תחדש את רישיון הרכב.",
+  "limits": "נבדקת רק פסקה (1) של סעיף קטן (א). concernedVehicle מציין את הרכב שבשלו לא שולמו החובות או רכב השיוך. unpaidFinalAccounts הוא מספר החשבונות השונים שחובותיהם החלוטים לא שולמו, חמישה לפחות. totalDebtShekels הוא סכומם המצטבר, יותר מ-1,000 או מסכום אחר שקבע השר. bothNoticesSent מציין הודעות בדואר רשום של בעל הזיכיון ושל רשות הרישוי. noticeDaysBefore הוא מספר הימים שבין ההודעה המאוחרת לבין מועד החידוש, 90 לפחות. otherArrangement מציין הוראה גוברת, חריג או פטור אחר שחלים על המקרה; אז הכלל אינו מכריע. העובדות, הסיווגים והמדידות נקבעים מחוץ למודל. תוצאה שלילית אומרת רק שהתוצאה לא הוכחה מהתנאי הזה. לא נבחנו אחריות פלילית, תחילה ותחולה בזמן.",
+  "facts": {
+    "concernedVehicle": "Bool",
+    "unpaidFinalAccounts": "Nat",
+    "totalDebtShekels": "Nat",
+    "bothNoticesSent": "Bool",
+    "noticeDaysBefore": "Nat",
+    "otherArrangement": "Bool"
+  },
+  "when": "(concernedVehicle and unpaidFinalAccounts >= 5 and totalDebtShekels > 1000 and bothNoticesSent and noticeDaysBefore >= 90) and not otherArrangement",
+  "requires": "concernedVehicle",
+  "examples": [
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernedVehicle": false,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": false,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 4,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 6,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1000,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1002,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 999,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 89,
+        "otherArrangement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 91,
+        "otherArrangement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernedVehicle": true,
+        "unpaidFinalAccounts": 5,
+        "totalDebtShekels": 1001,
+        "bothNoticesSent": true,
+        "noticeDaysBefore": 90,
+        "otherArrangement": true
+      },
+      "supports": false
+    }
+  ]
+}
